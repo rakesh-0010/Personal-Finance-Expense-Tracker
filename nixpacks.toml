@@ -2,7 +2,9 @@
 nixPkgs = ['python311', 'gcc']
 
 [phases.install]
+# Ensure venv is activated or its bin is in PATH
 cmds = ['python -m venv .venv', '.venv/bin/pip install -r requirements.txt']
 
 [start]
-cmd = 'cd backend && .venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --timeout 120'
+# Use the full path to gunicorn within the venv
+cmd = '/app/.venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --timeout 120'
