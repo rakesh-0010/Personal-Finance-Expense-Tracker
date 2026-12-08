@@ -7,6 +7,10 @@ load_dotenv(ROOT_DIR / '.env')
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'unsafe-development-key-change-me')
 DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
 ALLOWED_HOSTS = ['*']
+CSRF_TRUSTED_ORIGINS = [
+    'https://web-production-726487b7.up.railway.app',
+    'https://*.up.railway.app'
+]
 INSTALLED_APPS = [
  'django.contrib.admin','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions',
  'django.contrib.messages','django.contrib.staticfiles','rest_framework','core','finance','ai_assistant'
