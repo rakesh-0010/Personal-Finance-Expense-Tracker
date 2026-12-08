@@ -6,7 +6,7 @@ ROOT_DIR = BASE_DIR.parent
 load_dotenv(ROOT_DIR / '.env')
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'unsafe-development-key-change-me')
 DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
-ALLOWED_HOSTS = [x.strip() for x in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if x.strip()]
+ALLOWED_HOSTS = ['*']
 INSTALLED_APPS = [
  'django.contrib.admin','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions',
  'django.contrib.messages','django.contrib.staticfiles','rest_framework','core','finance','ai_assistant'
