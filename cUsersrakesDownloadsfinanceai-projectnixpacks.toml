@@ -1,0 +1,8 @@
+[phases.setup]
+nixPkgs = ['python311', 'gcc']
+
+[phases.install]
+cmds = ['python -m venv .venv', '.venv/bin/pip install -r requirements.txt']
+
+[start]
+cmd = 'cd backend && ../.venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --timeout 120'
