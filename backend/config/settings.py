@@ -36,7 +36,7 @@ LANGUAGE_CODE='en-us'; TIME_ZONE='Asia/Kolkata'; USE_I18N=True; USE_TZ=True
 STATIC_URL='/static/'
 STATICFILES_DIRS=[ROOT_DIR/'frontend']
 STATIC_ROOT=BASE_DIR/'staticfiles'
-os.makedirs(STATIC_ROOT, exist_ok=True)
+# Removed os.makedirs(STATIC_ROOT, exist_ok=True)
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 MEDIA_URL='/media/'; MEDIA_ROOT=BASE_DIR/'media'
 DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'

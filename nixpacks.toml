@@ -12,4 +12,4 @@ cmds = [
 ]
 
 [start]
-cmd = "cd backend && gunicorn config.wsgi:application"
+cmd = "cd backend && python manage.py collectstatic --noinput && gunicorn config.wsgi:application"
