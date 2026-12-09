@@ -42,10 +42,10 @@ DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'
 LOGIN_URL='/login/'
 SESSION_COOKIE_HTTPONLY=True
 CSRF_COOKIE_HTTPONLY=False
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 if not DEBUG:
-    SECURE_SSL_REDIRECT=os.getenv('SECURE_SSL_REDIRECT','True') == 'True'
+    SECURE_SSL_REDIRECT=os.getenv('SECURE_SSL_REDIRECT','False') == 'True'
     SESSION_COOKIE_SECURE=True; CSRF_COOKIE_SECURE=True
-    SECURE_HSTS_SECONDS=31536000; SECURE_HSTS_INCLUDE_SUBDOMAINS=True; SECURE_HSTS_PRELOAD=True
 REST_FRAMEWORK={'DEFAULT_AUTHENTICATION_CLASSES':['rest_framework.authentication.SessionAuthentication'],'DEFAULT_PERMISSION_CLASSES':['rest_framework.permissions.IsAuthenticated'],'DEFAULT_THROTTLE_CLASSES':['rest_framework.throttling.UserRateThrottle'],'DEFAULT_THROTTLE_RATES':{'user':'120/minute'}}
 
 # Custom authentication backend that allows login with either username or email
