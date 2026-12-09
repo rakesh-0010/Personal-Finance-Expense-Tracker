@@ -37,7 +37,7 @@ STATIC_URL='/static/'
 STATICFILES_DIRS=[ROOT_DIR/'frontend']
 STATIC_ROOT=BASE_DIR/'staticfiles'
 # Removed os.makedirs(STATIC_ROOT, exist_ok=True)
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# Removed STATICFILES_STORAGE so Whitenoise serves standard file paths directly without manifest hashing
 MEDIA_URL='/media/'; MEDIA_ROOT=BASE_DIR/'media'
 DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'
 LOGIN_URL='/login/'
