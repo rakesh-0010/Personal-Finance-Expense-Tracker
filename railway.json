@@ -1,4 +1,4 @@
 {
   "buildCommand": "pip install -r requirements.txt && cd backend && python manage.py collectstatic --noinput && python manage.py migrate",
-  "startCommand": "cd backend && gunicorn config.wsgi:application"
+  "startCommand": "cd backend && python manage.py collectstatic --noinput && gunicorn config.wsgi:application"
 }
